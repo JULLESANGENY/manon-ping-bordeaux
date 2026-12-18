@@ -461,7 +461,7 @@
   if (copyProofBtn) {
     copyProofBtn.addEventListener('click', async () => {
       const proofText =
-        'C’est officiel, Manon a validé le bon : Filippe a gagné son cours particulier de tennis de table gratuit à Bordeaux ! (Code : FILIPPE-BDX-001 — interdit de rigoler sur le revers).';
+        'C’est officiel, Manon a validé le bon : cours gratuit que pour Filippe (car trop polyvalent) à Bordeaux ! (Code : FILIPPE-BDX-001 — interdit de rigoler sur le revers).';
       try {
         await navigator.clipboard.writeText(proofText);
         if (filippeCopyFeedback) {
