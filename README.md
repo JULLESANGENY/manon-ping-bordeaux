@@ -22,4 +22,4 @@ Site statique pur (HTML5, CSS3, JavaScript natif, images WebP/JPG optimisées) :
 
 - **Téléphone & e-mail** : remplacez `06 12 34 56 78` et `bonjour@manon-ping-bordeaux.fr` dans `index.html` et `assets/js/main.js` (`COACH_CONFIG`).
 - **Photos réelles de Manon** : remplacez les 3 images dans `assets/img/` (`manon-coach`, `seance-coaching`, `materiel-ping`) par ses propres photos.
-- **Clin d'œil pour Filippe** : la clause humoristique (`id="tarif-filippe"` dans `index.html`) peut être conservée ou retirée facilement une fois que Manon aura honoré le cours gratuit.
+- **Clin d'œil pour Filipe** : la clause humoristique (`id="tarif-filippe"` dans `index.html`) peut être conservée ou retirée facilement une fois que Manon aura honoré le cours gratuit.

@@ -1,7 +1,7 @@
 /**
  * Manon — Cours particuliers de tennis de table à Bordeaux
  * Vanilla JS interactions: mobile navigation, diagnostic selector,
- * reservation assistant, FAQ accordion, and Filippe's official voucher.
+ * reservation assistant, FAQ accordion, and Filipe's official voucher.
  */
 
 (function () {
@@ -369,28 +369,28 @@
   });
 
   /* =========================================================================
-     7. Filippe's Official Free-Lesson Ticket Modal (Humorous Easter Egg)
+     7. Filipe's Official Free-Lesson Ticket Modal (Humorous Easter Egg)
      ========================================================================= */
   const filippeBackdrop = document.getElementById('filippe-modal-backdrop');
   const filippeModal = document.getElementById('filippe-ticket-modal');
-  const openFilippeBtns = document.querySelectorAll('[data-open-filippe-modal]');
-  const closeFilippeBtn = document.getElementById('filippe-modal-close');
-  const validateFilippeBtn = document.getElementById('filippe-validate-btn');
+  const openFilipeBtns = document.querySelectorAll('[data-open-filippe-modal]');
+  const closeFilipeBtn = document.getElementById('filippe-modal-close');
+  const validateFilipeBtn = document.getElementById('filippe-validate-btn');
   const copyProofBtn = document.getElementById('filippe-copy-proof-btn');
   const filippeCopyFeedback = document.getElementById('filippe-copy-feedback');
   const filippeStripStatus = document.getElementById('filippe-strip-status');
 
-  function applyFilippeValidatedState(isValidated) {
+  function applyFilipeValidatedState(isValidated) {
     if (!filippeModal) return;
     filippeModal.classList.toggle('is-validated', isValidated);
 
-    if (validateFilippeBtn) {
+    if (validateFilipeBtn) {
       if (isValidated) {
-        validateFilippeBtn.textContent = 'C’est signé ! Filippe arrive avec sa raquette';
-        validateFilippeBtn.classList.remove('btn--primary');
-        validateFilippeBtn.classList.add('btn--navy');
+        validateFilipeBtn.textContent = 'C’est signé ! Filipe arrive avec sa raquette';
+        validateFilipeBtn.classList.remove('btn--primary');
+        validateFilipeBtn.classList.add('btn--navy');
       } else {
-        validateFilippeBtn.textContent = 'Manon, valider le cours gratuit de Filippe';
+        validateFilipeBtn.textContent = 'Manon, valider le cours gratuit de Filipe';
       }
     }
 
@@ -406,47 +406,47 @@
   // Restore validation state if Manon already clicked it on her phone
   try {
     if (window.localStorage.getItem(COACH_CONFIG.filippeStorageKey) === '1') {
-      applyFilippeValidatedState(true);
+      applyFilipeValidatedState(true);
     }
   } catch (e) {
     // Ignore private-mode storage restrictions
   }
 
-  function openFilippeModal() {
+  function openFilipeModal() {
     if (!filippeBackdrop) return;
     filippeBackdrop.classList.add('is-open');
     filippeBackdrop.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
-    if (closeFilippeBtn) closeFilippeBtn.focus();
+    if (closeFilipeBtn) closeFilipeBtn.focus();
   }
 
-  function closeFilippeModal() {
+  function closeFilipeModal() {
     if (!filippeBackdrop) return;
     filippeBackdrop.classList.remove('is-open');
     filippeBackdrop.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
   }
 
-  openFilippeBtns.forEach((btn) => {
+  openFilipeBtns.forEach((btn) => {
     btn.addEventListener('click', (event) => {
       event.preventDefault();
-      openFilippeModal();
+      openFilipeModal();
     });
   });
 
-  if (closeFilippeBtn) {
-    closeFilippeBtn.addEventListener('click', closeFilippeModal);
+  if (closeFilipeBtn) {
+    closeFilipeBtn.addEventListener('click', closeFilipeModal);
   }
 
   if (filippeBackdrop) {
     filippeBackdrop.addEventListener('click', (event) => {
-      if (event.target === filippeBackdrop) closeFilippeModal();
+      if (event.target === filippeBackdrop) closeFilipeModal();
     });
   }
 
-  if (validateFilippeBtn) {
-    validateFilippeBtn.addEventListener('click', () => {
-      applyFilippeValidatedState(true);
+  if (validateFilipeBtn) {
+    validateFilipeBtn.addEventListener('click', () => {
+      applyFilipeValidatedState(true);
       try {
         window.localStorage.setItem(COACH_CONFIG.filippeStorageKey, '1');
       } catch (e) {
@@ -461,15 +461,15 @@
   if (copyProofBtn) {
     copyProofBtn.addEventListener('click', async () => {
       const proofText =
-        'C’est officiel, Manon a validé le bon : cours gratuit que pour Filippe (car trop polyvalent) à Bordeaux ! (Code : FILIPPE-BDX-001 — interdit de rigoler sur le revers).';
+        'C’est officiel, Manon a validé le bon : cours gratuit que pour Filipe (car trop polyvalent) à Bordeaux ! (Code : FILIPE-BDX-001 — interdit de rigoler sur le revers).';
       try {
         await navigator.clipboard.writeText(proofText);
         if (filippeCopyFeedback) {
-          filippeCopyFeedback.textContent = 'Preuve officielle copiée ! Envoie-la directement à Filippe.';
+          filippeCopyFeedback.textContent = 'Preuve officielle copiée ! Envoie-la directement à Filipe.';
         }
       } catch (err) {
         if (filippeCopyFeedback) {
-          filippeCopyFeedback.textContent = 'Code officiel : FILIPPE-BDX-001 (à envoyer à Filippe).';
+          filippeCopyFeedback.textContent = 'Code officiel : FILIPE-BDX-001 (à envoyer à Filipe).';
         }
       }
     });
@@ -479,7 +479,7 @@
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       setDrawerOpen(false);
-      closeFilippeModal();
+      closeFilipeModal();
     }
   });
 
